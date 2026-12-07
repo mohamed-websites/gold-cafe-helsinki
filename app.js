@@ -42,6 +42,7 @@
   }
   if (tb) tb.addEventListener('click', function(){ setTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light', true); });
 
+  // Opening hours are hard-coded here too; see the checklist comment in index.html <head>.
   function updateStatus(){
     var el = document.getElementById('status'), txt = document.getElementById('status-text');
     var parts = new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/Helsinki', weekday:'short', hour:'2-digit', minute:'2-digit', hour12:false}).formatToParts(new Date());

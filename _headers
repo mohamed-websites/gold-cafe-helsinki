@@ -1,3 +1,5 @@
+# Only used on Cloudflare Pages or Netlify. GitHub Pages (the current host) ignores this file,
+# so the Content-Security-Policy is also set with a <meta> tag in index.html and tietosuoja.html.
 /*
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.tiktok.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   X-Frame-Options: DENY
