@@ -431,5 +431,21 @@
     if (window.gtag) gtag('event', a.dataset.track);
     if (window.plausible) plausible(a.dataset.track);
   });
+  // Links like lioncafe.fi/#ruokalista (the table QR cards): the browser jumps to the section
+  // before fonts have loaded. Safari doesn't keep the target in place when the content above
+  // grows, so line it up again once the page has settled, unless the visitor already scrolled.
+  var hashTarget = null;
+  try { if (location.hash.length > 1) hashTarget = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch(e){}
+  if (hashTarget){
+    var realign = function(){
+      if (window.gcVisitorMoved) return;   // set by theme.js on the first scroll or tap
+      var prev = root.style.scrollBehavior; root.style.scrollBehavior = 'auto';
+      hashTarget.scrollIntoView(true);
+      root.style.scrollBehavior = prev;
+    };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(realign);
+    window.addEventListener('load', function(){ realign(); setTimeout(realign, 400); });
+  }
+
   document.getElementById('year').textContent = new Date().getFullYear();
 })();
